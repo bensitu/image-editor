@@ -108,12 +108,6 @@ the dependency ranges declared by ESLint, typescript-eslint, and Rimraf.
 When updating this toolchain, run `npm run check:pr` and
 `npm run check:examples` to verify its consumers.
 
-The Svelte Vite plugin still depends on `deepmerge@4.3.1`, which has an
-[unpatched development dependency advisory](https://github.com/advisories/GHSA-gcqx-w48m-w2h4).
-Keep the alert visible and use trusted build configuration while awaiting an
-upstream fix. Do not substitute an API-incompatible merge implementation or
-disable security checks to clear the audit.
-
 Malformed Codemod fixtures are stored as `.ts.txt` data and passed to the parser
 with a `.ts` filename. This preserves invalid-input coverage without presenting
 the fixture as executable TypeScript to code scanning tools.
