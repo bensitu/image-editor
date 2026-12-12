@@ -259,6 +259,17 @@ test('root cutover keeps one Canvas and Base Image owner with no EditorRuntime c
     assert.doesNotMatch(rootSource, /image-editor\.js/);
 });
 
+test('legacy dispose waits for initialization before releasing the editor', async () => {
+    const { editor, ids } = createCore();
+    const initializing = editor.init({ canvas: ids.canvas });
+    editor.dispose();
+    await initializing;
+    assert.equal(editor.getLifecycleState(), 'disposing');
+    await editor.disposeAsync();
+    assert.equal(editor.getLifecycleState(), 'disposed');
+    assert.equal(editor.getCanvas(), null);
+});
+
 test('asynchronous disposal waits for initialization and then releases the editor', async () => {
     const { editor, ids } = createCore();
     let complete;

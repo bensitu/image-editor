@@ -1298,7 +1298,9 @@ export class ImageEditorCore {
     dispose() {
         if (this.lifecycle.current === 'disposed' || this.lifecycle.current === 'disposing')
             return;
-        if (this.geometry.isRunning ||
+        if (this.initializationCompletion ||
+            this.installationPlan.length > 0 ||
+            this.geometry.isRunning ||
             this.documentMutations.isRunning ||
             this.plugins.hasRunningOperations()) {
             this.observeDetachedDisposal(this.disposeAsync());

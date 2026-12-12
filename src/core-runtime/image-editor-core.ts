@@ -1562,7 +1562,10 @@ export class ImageEditorCore {
      */
     dispose(): void {
         if (this.lifecycle.current === 'disposed' || this.lifecycle.current === 'disposing') return;
+        // Synchronous Plugin setup can still register asynchronous cleanup.
         if (
+            this.initializationCompletion ||
+            this.installationPlan.length > 0 ||
             this.geometry.isRunning ||
             this.documentMutations.isRunning ||
             this.plugins.hasRunningOperations()

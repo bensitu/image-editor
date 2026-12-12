@@ -170,6 +170,19 @@ test('Full returns every official Plugin API and initializes without duplicate F
     await dispose(preset);
 });
 
+test('legacy dispose starts Full preset cleanup without treating Tool promises as errors', async () => {
+    const ids = resetEditorDom({ containerWidth: 320, containerHeight: 240 });
+    const errors: unknown[] = [];
+    const preset = createFullPreset(fabric, { core: { onError: (error) => errors.push(error) } });
+    await preset.editor.init({ canvas: ids.canvas, canvasContainer: ids.canvasContainer });
+
+    preset.editor.dispose();
+    assert.equal(preset.editor.getLifecycleState(), 'disposing');
+    await dispose(preset);
+    assert.equal(preset.editor.getLifecycleState(), 'disposed');
+    assert.deepEqual(errors, []);
+});
+
 test('optional DOM setup sees all dependencies and disposes before them', async () => {
     let setupComplete = false;
     let dependenciesAvailableDuringDispose = false;

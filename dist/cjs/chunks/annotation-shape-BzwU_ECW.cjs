@@ -1,10 +1,10 @@
 const require_internal_operation_conflict_domains = require("./internal-operation-conflict-domains-BOgRx9vW.cjs");
-const require_annotation = require("./annotation-BmwkbYJJ.cjs");
+const require_annotation = require("./annotation-B3sJFefp.cjs");
 const require_core_capabilities = require("./core-capabilities-CR9r6Rq6.cjs");
 const require_plugin_identifier = require("./plugin-identifier-BWXWud-M.cjs");
 const require_sdk = require("./sdk-D93r6nfd.cjs");
-const require_core = require("./core-D_fAeT_E.cjs");
-const require_overlay = require("./overlay-DFHjBU7Z.cjs");
+const require_core = require("./core-BKkwSYzg.cjs");
+const require_overlay = require("./overlay-BmfV9o9r.cjs");
 
 // dist/esm/plugins/annotation-shape/shape-controller.js
 const SHAPE_ANNOTATION_KIND = "annotation:shape";
@@ -685,4 +685,4 @@ Object.defineProperty(exports, "shapeAnnotationPluginRef", {
     return shapeAnnotationPluginRef;
   }
 });
-//# sourceMappingURL=annotation-shape-CJIzPGnq.cjs.map
+//# sourceMappingURL=annotation-shape-BzwU_ECW.cjs.map

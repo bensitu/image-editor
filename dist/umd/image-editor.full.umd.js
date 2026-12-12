@@ -7989,7 +7989,7 @@ Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
 		}
 		dispose() {
 			if (this.lifecycle.current === "disposed" || this.lifecycle.current === "disposing") return;
-			if (this.geometry.isRunning || this.documentMutations.isRunning || this.plugins.hasRunningOperations()) {
+			if (this.initializationCompletion || this.installationPlan.length > 0 || this.geometry.isRunning || this.documentMutations.isRunning || this.plugins.hasRunningOperations()) {
 				this.observeDetachedDisposal(this.disposeAsync());
 				return;
 			}

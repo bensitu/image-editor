@@ -1,6 +1,6 @@
 Object.defineProperties(exports, { __esModule: { value: true }, [Symbol.toStringTag]: { value: 'Module' } });
-const require_core = require("../../chunks/core-D_fAeT_E.cjs");
-const require_history = require("../../chunks/history-Ca1ky4Ym.cjs");
+const require_core = require("../../chunks/core-BKkwSYzg.cjs");
+const require_history = require("../../chunks/history-MIbxqQ-0.cjs");
 const require_transform = require("../../chunks/transform-BItj05dl.cjs");
 const require_core_capabilities = require("../../chunks/core-capabilities-CR9r6Rq6.cjs");
 const require_preset_support = require("../../chunks/preset-support-rOszmgYc.cjs");

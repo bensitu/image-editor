@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Order file and Data URL loads by request, cancel superseded file reads and release pending readers during disposal.
 - Stop dispatching selection changes when editor teardown removes a selected overlay.
 - Share the pending disposal promise with reentrant status listeners and apply the image load timeout to stalled file reads.
+- Route legacy `dispose()` through asynchronous cleanup during initialization or when Plugins are installed.
 - Route framework and vanilla file inputs through Core's size and MIME checks before reading the file.
 - Correct the documented layout and group selection defaults in TypeScript declarations.
 - Clarify strict TypeScript consumer settings, editable snapshot contents, and operation error handling.
