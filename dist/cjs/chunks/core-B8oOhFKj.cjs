@@ -1,6 +1,6 @@
 const require_image_budget = require("./image-budget-BhKRlLXy.cjs");
 const require_plugin_identifier = require("./plugin-identifier-BWXWud-M.cjs");
-const require_plugin_manager = require("./plugin-manager-DRC1Nwsc.cjs");
+const require_plugin_manager = require("./plugin-manager-BW9e21Yh.cjs");
 const require_core_capabilities = require("./core-capabilities-CR9r6Rq6.cjs");
 const require_safe_object_key = require("./safe-object-key-DQStt0eJ.cjs");
 const require_internal_operation_conflict_domains = require("./internal-operation-conflict-domains-BOgRx9vW.cjs");
@@ -5795,4 +5795,4 @@ Object.defineProperty(exports, "transformRectBounds", {
     return transformRectBounds;
   }
 });
-//# sourceMappingURL=core-DX0eYkdk.cjs.map
+//# sourceMappingURL=core-B8oOhFKj.cjs.map

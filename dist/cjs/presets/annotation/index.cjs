@@ -1,13 +1,13 @@
 Object.defineProperties(exports, { __esModule: { value: true }, [Symbol.toStringTag]: { value: 'Module' } });
-const require_core = require("../../chunks/core-DX0eYkdk.cjs");
-const require_annotation = require("../../chunks/annotation-98DwQK74.cjs");
-const require_overlay = require("../../chunks/overlay--Cp3EtE2.cjs");
-const require_annotation_draw = require("../../chunks/annotation-draw-Bd_QuINy.cjs");
-const require_annotation_shape = require("../../chunks/annotation-shape-BWRfqj47.cjs");
-const require_annotation_text = require("../../chunks/annotation-text-sO8hygua.cjs");
-const require_history = require("../../chunks/history-CIsZQ6Kh.cjs");
-const require_overlay_state = require("../../chunks/overlay-state-DN_eFPFp.cjs");
-const require_transform = require("../../chunks/transform-C94Vwybu.cjs");
+const require_core = require("../../chunks/core-B8oOhFKj.cjs");
+const require_annotation = require("../../chunks/annotation-Brkn2kbY.cjs");
+const require_overlay = require("../../chunks/overlay-Chnx_igc.cjs");
+const require_annotation_draw = require("../../chunks/annotation-draw-DEpRQ7LI.cjs");
+const require_annotation_shape = require("../../chunks/annotation-shape-D5FyYRoT.cjs");
+const require_annotation_text = require("../../chunks/annotation-text-D3wQ1kNV.cjs");
+const require_history = require("../../chunks/history-4bXGObCn.cjs");
+const require_overlay_state = require("../../chunks/overlay-state-BdpQC49N.cjs");
+const require_transform = require("../../chunks/transform-BItj05dl.cjs");
 const require_core_capabilities = require("../../chunks/core-capabilities-CR9r6Rq6.cjs");
 const require_preset_support = require("../../chunks/preset-support-rOszmgYc.cjs");
 

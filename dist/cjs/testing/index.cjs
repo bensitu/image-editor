@@ -1,7 +1,7 @@
 Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
 const require_plugin_identifier = require("../chunks/plugin-identifier-BWXWud-M.cjs");
 const require_core_capabilities = require("../chunks/core-capabilities-CR9r6Rq6.cjs");
-const require_plugin_manager = require("../chunks/plugin-manager-DRC1Nwsc.cjs");
+const require_plugin_manager = require("../chunks/plugin-manager-BW9e21Yh.cjs");
 
 // dist/esm/testing/deferred-operation.js
 function createDeferredOperation() {

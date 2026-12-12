@@ -1,10 +1,10 @@
 const require_internal_operation_conflict_domains = require("./internal-operation-conflict-domains-BOgRx9vW.cjs");
-const require_annotation = require("./annotation-98DwQK74.cjs");
+const require_annotation = require("./annotation-Brkn2kbY.cjs");
 const require_core_capabilities = require("./core-capabilities-CR9r6Rq6.cjs");
 const require_plugin_identifier = require("./plugin-identifier-BWXWud-M.cjs");
-const require_sdk = require("./sdk-CoDHlle5.cjs");
-const require_core = require("./core-DX0eYkdk.cjs");
-const require_overlay = require("./overlay--Cp3EtE2.cjs");
+const require_sdk = require("./sdk-D93r6nfd.cjs");
+const require_core = require("./core-B8oOhFKj.cjs");
+const require_overlay = require("./overlay-Chnx_igc.cjs");
 
 // dist/esm/plugins/annotation-draw/draw-path.js
 const MAX_DRAW_COORDINATE = 1e7;
@@ -735,4 +735,4 @@ Object.defineProperty(exports, "drawAnnotationPluginRef", {
     return drawAnnotationPluginRef;
   }
 });
-//# sourceMappingURL=annotation-draw-Bd_QuINy.cjs.map
+//# sourceMappingURL=annotation-draw-DEpRQ7LI.cjs.map

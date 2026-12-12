@@ -1,7 +1,7 @@
-const require_overlay = require("./overlay--Cp3EtE2.cjs");
+const require_overlay = require("./overlay-Chnx_igc.cjs");
 const require_core_capabilities = require("./core-capabilities-CR9r6Rq6.cjs");
 const require_plugin_identifier = require("./plugin-identifier-BWXWud-M.cjs");
-const require_sdk = require("./sdk-CoDHlle5.cjs");
+const require_sdk = require("./sdk-D93r6nfd.cjs");
 const require_internal_layer_placement = require("./internal-layer-placement-WMGTvonm.cjs");
 const require_abortable_promise = require("./abortable-promise-DIFaJt0p.cjs");
 const require_image_budget = require("./image-budget-BhKRlLXy.cjs");
@@ -1206,4 +1206,4 @@ Object.defineProperty(exports, "cropPluginRef", {
     return cropPluginRef;
   }
 });
-//# sourceMappingURL=crop-BcbmPtnh.cjs.map
+//# sourceMappingURL=crop-C9hgUfRU.cjs.map

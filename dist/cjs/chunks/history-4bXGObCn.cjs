@@ -1,7 +1,7 @@
 const require_core_capabilities = require("./core-capabilities-CR9r6Rq6.cjs");
-const require_sdk = require("./sdk-CoDHlle5.cjs");
+const require_sdk = require("./sdk-D93r6nfd.cjs");
 const require_internal_operation_conflict_domains = require("./internal-operation-conflict-domains-BOgRx9vW.cjs");
-const require_core = require("./core-DX0eYkdk.cjs");
+const require_core = require("./core-B8oOhFKj.cjs");
 
 // dist/esm/plugins/history/retained-size-estimator.js
 const BOOLEAN_BYTES = 4;
@@ -410,4 +410,4 @@ Object.defineProperty(exports, "historyPluginRef", {
     return historyPluginRef;
   }
 });
-//# sourceMappingURL=history-CIsZQ6Kh.cjs.map
+//# sourceMappingURL=history-4bXGObCn.cjs.map

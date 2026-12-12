@@ -1,7 +1,7 @@
 Object.defineProperties(exports, { __esModule: { value: true }, [Symbol.toStringTag]: { value: 'Module' } });
 const require_plugin_identifier = require("./chunks/plugin-identifier-BWXWud-M.cjs");
 const require_core_capabilities = require("./chunks/core-capabilities-CR9r6Rq6.cjs");
-const require_core = require("./chunks/core-DX0eYkdk.cjs");
+const require_core = require("./chunks/core-B8oOhFKj.cjs");
 
 exports.AFFINE_EPSILON = require_core.AFFINE_EPSILON;
 exports.CoreRuntimeError = require_core.CoreRuntimeError;

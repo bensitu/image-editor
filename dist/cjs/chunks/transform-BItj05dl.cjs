@@ -1,6 +1,6 @@
 const require_core_capabilities = require("./core-capabilities-CR9r6Rq6.cjs");
 const require_plugin_identifier = require("./plugin-identifier-BWXWud-M.cjs");
-const require_sdk = require("./sdk-CoDHlle5.cjs");
+const require_sdk = require("./sdk-D93r6nfd.cjs");
 const require_internal_operation_conflict_domains = require("./internal-operation-conflict-domains-BOgRx9vW.cjs");
 
 // dist/esm/fabric/fabric-animation.js
@@ -677,4 +677,4 @@ Object.defineProperty(exports, "transformPluginRef", {
     return transformPluginRef;
   }
 });
-//# sourceMappingURL=transform-C94Vwybu.cjs.map
+//# sourceMappingURL=transform-BItj05dl.cjs.map
