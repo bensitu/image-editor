@@ -36,17 +36,17 @@ export interface ImageEditorCoreOptions {
     readonly canvasHeight?: number;
     /** Fabric Canvas background color. @defaultValue `'transparent'` */
     readonly backgroundColor?: string;
-    /** Initial image layout strategy. @defaultValue `'fit'` */
+    /** Initial image layout strategy. @defaultValue `'expand'` */
     readonly defaultLayoutMode?: LayoutMode;
     /** Default preprocessing applied before decoded images enter the document. */
     readonly imagePreprocessing?: ImagePreprocessingOptions;
-    /** Enables Fabric multi-object selection. @defaultValue `false` */
+    /** Enables Fabric multi-object selection. @defaultValue `true` */
     readonly groupSelection?: boolean;
     /** Maximum encoded image input size in bytes. */
     readonly maxInputBytes?: number;
     /** Maximum decoded pixel count accepted from an image source. */
     readonly maxInputPixels?: number;
-    /** Maximum time allowed for browser image decoding. */
+    /** Timeout per file read, preprocessing step, or image decode, in milliseconds. */
     readonly imageLoadTimeoutMs?: number;
     /** Maximum total pixel count produced by an export. */
     readonly maxExportPixels?: number;

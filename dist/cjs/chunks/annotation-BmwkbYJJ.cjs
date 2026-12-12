@@ -1,7 +1,7 @@
 const require_internal_operation_conflict_domains = require("./internal-operation-conflict-domains-BOgRx9vW.cjs");
 const require_core_capabilities = require("./core-capabilities-CR9r6Rq6.cjs");
 const require_sdk = require("./sdk-D93r6nfd.cjs");
-const require_overlay = require("./overlay-Chnx_igc.cjs");
+const require_overlay = require("./overlay-DFHjBU7Z.cjs");
 const require_internal_layer_placement = require("./internal-layer-placement-WMGTvonm.cjs");
 const require_safe_object_key = require("./safe-object-key-DQStt0eJ.cjs");
 
@@ -1591,4 +1591,4 @@ Object.defineProperty(exports, "annotationFoundationRef", {
     return annotationFoundationRef;
   }
 });
-//# sourceMappingURL=annotation-Brkn2kbY.cjs.map
+//# sourceMappingURL=annotation-BmwkbYJJ.cjs.map

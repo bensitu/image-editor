@@ -1,4 +1,4 @@
-const require_overlay = require("./overlay-Chnx_igc.cjs");
+const require_overlay = require("./overlay-DFHjBU7Z.cjs");
 const require_core_capabilities = require("./core-capabilities-CR9r6Rq6.cjs");
 const require_plugin_identifier = require("./plugin-identifier-BWXWud-M.cjs");
 const require_sdk = require("./sdk-D93r6nfd.cjs");
@@ -1206,4 +1206,4 @@ Object.defineProperty(exports, "cropPluginRef", {
     return cropPluginRef;
   }
 });
-//# sourceMappingURL=crop-C9hgUfRU.cjs.map
+//# sourceMappingURL=crop-Cu9vz7uT.cjs.map

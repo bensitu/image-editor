@@ -7090,6 +7090,18 @@ Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
 			fallback("[ImageEditor] Error callback failed.", callbackError);
 		}
 	}
+	function createDisposalCompletion() {
+		let resolve;
+		let reject;
+		return {
+			promise: new Promise((onComplete, onFailure) => {
+				resolve = onComplete;
+				reject = onFailure;
+			}),
+			resolve,
+			reject
+		};
+	}
 	function dataUrlToFile(dataUrl, fileName) {
 		var _a;
 		const commaIndex = dataUrl.indexOf(",");
@@ -7609,7 +7621,7 @@ Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
 				await this.plugins.runOperationForHost(coreOperationIds.loadImage, input, async (request, operationContext) => {
 					const sequence = ++this.loadSequence;
 					this.latestLoadSequence = sequence;
-					const { source: loadSource, mimeType: sourceMimeType, dimensions } = "file" in request ? this.inspectLoadSource(await readImageFile(request.file, operationContext.signal)) : request;
+					const { source: loadSource, mimeType: sourceMimeType, dimensions } = "file" in request ? this.inspectLoadSource(await withCoreTimeout((signal) => readImageFile(request.file, signal), this.options.imageLoadTimeoutMs, "Image file read", operationContext.signal)) : request;
 					const processed = requiresImagePreprocessing(sourceMimeType, dimensions.width, dimensions.height, preprocessing) ? await withCoreTimeout((signal) => {
 						var _a, _b;
 						return preprocessImageDataUrl({
@@ -7982,6 +7994,8 @@ Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
 				return;
 			}
 			if (!this.lifecycle.beginDisposal()) return;
+			const completion = createDisposalCompletion();
+			this.disposePromise = completion.promise;
 			this.emitRuntimeStatus();
 			const errors = [];
 			for (const cleanup of [
@@ -8018,13 +8032,16 @@ Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
 					errors.push(error);
 					this.completeDisposal(errors, "Core disposal");
 				});
-				this.disposePromise = disposal;
-				this.observeDetachedDisposal(disposal);
+				completion.resolve(disposal);
+				this.observeDetachedDisposal(completion.promise);
 				return;
 			}
 			try {
 				this.completeDisposal(errors, "Core disposal");
+				completion.resolve();
 			} catch (error) {
+				completion.reject(error);
+				completion.promise.catch(() => void 0);
 				this.recordDiagnostic(error, "Synchronous Core disposal completed with failures.");
 				this.reportError(error, "Synchronous Core disposal completed with failures.");
 				throw error;
@@ -8043,8 +8060,10 @@ Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
 				return this.disposePromise;
 			}
 			if (!this.lifecycle.beginDisposal()) return (_a = this.disposePromise) !== null && _a !== void 0 ? _a : Promise.resolve();
+			const completion = createDisposalCompletion();
+			this.disposePromise = completion.promise;
 			this.emitRuntimeStatus();
-			this.disposePromise = this.performDisposeAsync();
+			completion.resolve(this.performDisposeAsync());
 			return this.disposePromise;
 		}
 		async performEmergencyReset() {
@@ -10545,12 +10564,15 @@ Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
 			if (kind.definition.ownerPluginId !== ownerPluginId) throw new CoreRuntimeError(`[ImageEditor] Overlay kind "${kindId}" belongs to "${kind.definition.ownerPluginId}", not "${ownerPluginId}".`);
 		}
 		emitSelection() {
-			if (this.disposed) return;
+			if (this.disposed || this.host.isDisposed()) return;
 			const selection = this.readSelection();
-			for (const listener of [...this.selectionListeners]) try {
-				listener(selection);
-			} catch (error) {
-				this.host.reportWarning(error, "Overlay selection listener failed.");
+			for (const listener of [...this.selectionListeners]) {
+				if (this.host.isDisposed()) break;
+				try {
+					listener(selection);
+				} catch (error) {
+					this.host.reportWarning(error, "Overlay selection listener failed.");
+				}
 			}
 		}
 		generatePersistentId(kind) {
@@ -10753,6 +10775,10 @@ Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
 						range: "^1.0.0"
 					},
 					{
+						token: CORE_STATUS_CAPABILITY,
+						range: "^1.0.0"
+					},
+					{
 						token: FABRIC_RUNTIME_CAPABILITY,
 						range: "^1.0.0"
 					},
@@ -10809,6 +10835,7 @@ Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
 			setup(context) {
 				const diagnostics = context.capabilities.require(CORE_DIAGNOSTICS_CAPABILITY);
 				const presentation = context.capabilities.require(CORE_PRESENTATION_CAPABILITY);
+				const status = context.capabilities.require(CORE_STATUS_CAPABILITY);
 				const fabricRuntime = context.capabilities.require(FABRIC_RUNTIME_CAPABILITY);
 				const canvas = context.capabilities.require(CANVAS_READ_CAPABILITY);
 				const baseImage = context.capabilities.require(BASE_IMAGE_READ_CAPABILITY);
@@ -10823,6 +10850,7 @@ Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
 				const host = Object.freeze({
 					...diagnostics,
 					...presentation,
+					...status,
 					...fabricRuntime,
 					...canvas,
 					...baseImage,

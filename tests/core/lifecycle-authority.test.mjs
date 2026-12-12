@@ -173,6 +173,23 @@ test('synchronous dispose remains disposing until asynchronous Canvas cleanup se
     assert.equal(editor.getLifecycleState(), 'disposed');
 });
 
+for (const method of ['dispose', 'disposeAsync']) {
+    test(`status listeners can await the same cleanup during ${method}`, async () => {
+        const { editor, ids } = createCore();
+        await editor.init({ canvas: ids.canvas });
+        let nested;
+        editor.subscribeStatus(({ lifecycle }) => {
+            if (lifecycle === 'disposing') nested ??= editor.disposeAsync();
+        });
+
+        const disposal = editor[method]() ?? editor.disposeAsync();
+        const observed = await nested.then(() => editor.getLifecycleState());
+        await disposal;
+        assert.equal(observed, 'disposed');
+        assert.equal(nested, disposal);
+    });
+}
+
 test('best-effort dispose records detached cleanup failures for later inspection', async () => {
     const { editor, ids } = createCore();
     await editor.init({ canvas: ids.canvas });

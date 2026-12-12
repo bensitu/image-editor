@@ -4611,7 +4611,7 @@
         "undocumentedFormalEntries": []
     },
     "declarations": {
-        "graphSha256": "88672efade86c5feb62f24ca78d332ba5699d269004a5047ae2b24b015313112",
+        "graphSha256": "6ac6c16f671193264292856585741b957d7a4c6622d94b7a7742de97b5e06f54",
         "files": [
             {
                 "file": "dist/types/core-runtime/errors.d.ts",
@@ -4651,7 +4651,7 @@
             },
             {
                 "file": "dist/types/core-runtime/public-types.d.ts",
-                "sha256": "aab566899f4d3a31f4da1afe9e826c32528f18c47cc7f2ce9ca419f8c0e569b1"
+                "sha256": "03491831e3c7ade40cec9163940672fc279bbbd2dbeae75ea501d08652abd845"
             },
             {
                 "file": "dist/types/core-runtime/state/clone-state-value.d.ts",

@@ -22,6 +22,7 @@ import type {
     CanvasReadPort,
     CoreDiagnosticsPort,
     CorePresentationPort,
+    CoreStatusPort,
     Disposable,
     FabricRuntimePort,
     ExportContributionPort,
@@ -209,6 +210,7 @@ interface PreparedOverlayGeometry {
 
 type OverlayCoreAccess = CoreDiagnosticsPort &
     CorePresentationPort &
+    CoreStatusPort &
     FabricRuntimePort &
     CanvasReadPort &
     BaseImageReadPort &
@@ -2328,9 +2330,10 @@ export class OverlayFoundationController implements OverlayFoundationApi, Dispos
     }
 
     private emitSelection(): void {
-        if (this.disposed) return;
+        if (this.disposed || this.host.isDisposed()) return;
         const selection = this.readSelection();
         for (const listener of [...this.selectionListeners]) {
+            if (this.host.isDisposed()) break;
             try {
                 listener(selection);
             } catch (error) {

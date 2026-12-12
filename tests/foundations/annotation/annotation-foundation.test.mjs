@@ -138,9 +138,10 @@ async function createEditor({
     feature = true,
     historyEnabled = true,
     listOrder,
+    onWarning,
 } = {}) {
     const ids = resetEditorDom({ containerWidth: 320, containerHeight: 240 });
-    const editor = new ImageEditorCore(fabric, { canvasWidth: 320, canvasHeight: 240 });
+    const editor = new ImageEditorCore(fabric, { canvasWidth: 320, canvasHeight: 240, onWarning });
     const overlay = editor.use(overlayFoundationPlugin());
     const annotations = editor.use(annotationFoundationPlugin({ ...annotationOptions, listOrder }));
     const history = editor.use(historyPlugin({ enabled: historyEnabled }));
@@ -311,6 +312,26 @@ test('descriptors reuse Overlay identity and validate shared state', async () =>
     assert.deepEqual(overlay.getSelection().ids, [firstId, secondId]);
     await dispose(editor);
 });
+
+for (const method of ['dispose', 'disposeAsync']) {
+    test(`selected annotation removal during ${method} does not notify selection listeners`, async () => {
+        const warnings = [];
+        const { annotations, editor, featureApi, overlay } = await createEditor({
+            onWarning: (_error, message) => warnings.push(message),
+        });
+        await load(editor);
+        const id = await featureApi.create();
+        const selections = [];
+        overlay.onSelectionChange(({ ids }) => selections.push(ids));
+        await annotations.select([id]);
+        assert.deepEqual(selections.at(-1), [id]);
+        selections.length = 0;
+
+        if (method === 'dispose') editor.dispose();
+        await dispose(editor);
+        assert.deepEqual({ selections, warnings }, { selections: [], warnings: [] });
+    });
+}
 
 test('Annotation lists support front-to-back and back-to-front ordering', async () => {
     for (const [listOrder, expected] of [

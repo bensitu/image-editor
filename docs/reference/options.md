@@ -38,7 +38,7 @@ package root.
 | `groupSelection`     |          `true` | Enables Fabric multi-object selection. `null` or `undefined` uses the default.                                                                                             |
 | `maxInputBytes`      |    `33,554,432` | Maximum encoded file bytes or decoded Data URL bytes. Must be a positive safe integer.                                                                                     |
 | `maxInputPixels`     |    `67,108,864` | Maximum decoded image pixels. Must be a positive safe integer.                                                                                                             |
-| `imageLoadTimeoutMs` |        `30,000` | Decode and Fabric image-creation timeout. Must be a positive safe integer.                                                                                                 |
+| `imageLoadTimeoutMs` |        `30,000` | Timeout per file read, preprocessing step, or image decode. Must be a positive safe integer.                                                                               |
 | `maxExportPixels`    |    `67,108,864` | Maximum raster output pixels after the multiplier. Must be a positive safe integer.                                                                                        |
 | `maxExportDimension` |        `16,384` | Maximum width or height of an allocated output canvas. Must be a positive safe integer.                                                                                    |
 | `exportMultiplier`   |             `1` | Default export scale. A finite value greater than zero is accepted.                                                                                                        |

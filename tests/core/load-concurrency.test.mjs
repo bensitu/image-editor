@@ -43,12 +43,13 @@ async function makeDecodedImage(source) {
     return fabric.FabricImage.fromURL(source, { crossOrigin: 'anonymous' });
 }
 
-async function createEditor(controlled, { onImageLoaded, onError } = {}) {
+async function createEditor(controlled, { onImageLoaded, onError, imageLoadTimeoutMs } = {}) {
     const ids = resetEditorDom();
     const committed = [];
     const editor = new ImageEditorCore(controlled.fabric, {
         canvasWidth: 320,
         canvasHeight: 240,
+        imageLoadTimeoutMs,
         onError,
     });
     editor.use({
@@ -189,6 +190,31 @@ test('a Data URL supersedes a pending file read before it can decode', async (t)
     assert.equal(committed.length, 1);
     assert.equal(editor.getImageInfo().naturalWidth, 23);
     await editor.disposeAsync();
+});
+
+test('a stalled file read times out and releases the load operation before decode', async (t) => {
+    const controlled = controlledFabric();
+    const errors = [];
+    const { editor, committed } = await createEditor(controlled, {
+        imageLoadTimeoutMs: 20,
+        onError: (error) => errors.push(error.code),
+    });
+    t.after(() => editor.disposeAsync());
+    t.mock.method(FileReader.prototype, 'readAsDataURL', () => {});
+    const abort = t.mock.method(FileReader.prototype, 'abort');
+    const file = new File(['pending'], 'stalled.png', { type: 'image/png' });
+    const watchdog = new AbortController();
+    const timer = setTimeout(() => watchdog.abort(), 1000);
+    t.after(() => clearTimeout(timer));
+
+    await assert.rejects(editor.loadImageFile(file, { signal: watchdog.signal }), {
+        code: 'IMAGE_LOAD_TIMEOUT',
+    });
+    assert.equal(abort.mock.callCount(), 1);
+    assert.equal(editor.getRuntimeStatus().busy, false);
+    assert.equal(controlled.requests.length, 0);
+    assert.deepEqual(committed, []);
+    assert.deepEqual(errors, ['IMAGE_LOAD_TIMEOUT']);
 });
 
 test('starting a file read cancels an active decode and disposal aborts the reader', async (t) => {

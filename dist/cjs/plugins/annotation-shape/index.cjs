@@ -1,5 +1,5 @@
 Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
-const require_annotation_shape = require("../../chunks/annotation-shape-D5FyYRoT.cjs");
+const require_annotation_shape = require("../../chunks/annotation-shape-CJIzPGnq.cjs");
 
 exports.shapeAnnotationPlugin = require_annotation_shape.shapeAnnotationPlugin;
 exports.shapeAnnotationPluginRef = require_annotation_shape.shapeAnnotationPluginRef;

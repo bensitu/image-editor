@@ -481,6 +481,17 @@ function reportSafely(
     }
 }
 
+// Status listeners can re-enter disposeAsync() before Canvas cleanup starts.
+function createDisposalCompletion() {
+    let resolve!: (result: void | PromiseLike<void>) => void;
+    let reject!: (error: unknown) => void;
+    const promise = new Promise<void>((onComplete, onFailure) => {
+        resolve = onComplete;
+        reject = onFailure;
+    });
+    return { promise, resolve, reject };
+}
+
 function dataUrlToFile(dataUrl: string, fileName: string): File {
     const commaIndex = dataUrl.indexOf(',');
     const header = commaIndex < 0 ? '' : dataUrl.slice(0, commaIndex);
@@ -1025,7 +1036,12 @@ export class ImageEditorCore {
                         dimensions,
                     } = 'file' in request
                         ? this.inspectLoadSource(
-                              await readImageFile(request.file, operationContext.signal),
+                              await withCoreTimeout(
+                                  (signal) => readImageFile(request.file, signal),
+                                  this.options.imageLoadTimeoutMs,
+                                  'Image file read',
+                                  operationContext.signal,
+                              ),
                           )
                         : request;
                     const processed = requiresImagePreprocessing(
@@ -1555,6 +1571,8 @@ export class ImageEditorCore {
             return;
         }
         if (!this.lifecycle.beginDisposal()) return;
+        const completion = createDisposalCompletion();
+        this.disposePromise = completion.promise;
         this.emitRuntimeStatus();
         const errors: unknown[] = [];
         for (const cleanup of [
@@ -1598,13 +1616,16 @@ export class ImageEditorCore {
                     this.completeDisposal(errors, 'Core disposal');
                 },
             );
-            this.disposePromise = disposal;
-            this.observeDetachedDisposal(disposal);
+            completion.resolve(disposal);
+            this.observeDetachedDisposal(completion.promise);
             return;
         }
         try {
             this.completeDisposal(errors, 'Core disposal');
+            completion.resolve();
         } catch (error) {
+            completion.reject(error);
+            void completion.promise.catch(() => undefined);
             this.recordDiagnostic(error, 'Synchronous Core disposal completed with failures.');
             this.reportError(error, 'Synchronous Core disposal completed with failures.');
             throw error;
@@ -1628,8 +1649,10 @@ export class ImageEditorCore {
             return this.disposePromise;
         }
         if (!this.lifecycle.beginDisposal()) return this.disposePromise ?? Promise.resolve();
+        const completion = createDisposalCompletion();
+        this.disposePromise = completion.promise;
         this.emitRuntimeStatus();
-        this.disposePromise = this.performDisposeAsync();
+        completion.resolve(this.performDisposeAsync());
         return this.disposePromise;
     }
 

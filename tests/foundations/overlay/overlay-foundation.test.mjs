@@ -272,6 +272,24 @@ test('selection, hidden, locked, and layer operations preserve the base-image bo
     await dispose(editor);
 });
 
+test('selection dispatch stops when a listener starts disposal', async () => {
+    const { editor, ids, overlay, warnings } = createEditor();
+    registerRectKind(overlay);
+    await initializeAndLoad(editor, ids);
+    addRect(editor, 'rect:first');
+    const events = [];
+    overlay.onSelectionChange(() => {
+        events.push('first');
+        void editor.disposeAsync();
+    });
+    overlay.onSelectionChange(() => events.push('second'));
+
+    overlay.select(['rect:first']);
+    await dispose(editor);
+    assert.deepEqual(events, ['first']);
+    assert.deepEqual(warnings, []);
+});
+
 test('preview visibility leases remain outside classification, Snapshot, and export', async () => {
     const { editor, ids, overlay } = createEditor();
     registerRectKind(overlay);

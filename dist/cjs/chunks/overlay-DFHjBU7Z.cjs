@@ -2,7 +2,7 @@ const require_core_capabilities = require("./core-capabilities-CR9r6Rq6.cjs");
 const require_sdk = require("./sdk-D93r6nfd.cjs");
 const require_internal_operation_conflict_domains = require("./internal-operation-conflict-domains-BOgRx9vW.cjs");
 const require_image_budget = require("./image-budget-BhKRlLXy.cjs");
-const require_core = require("./core-B8oOhFKj.cjs");
+const require_core = require("./core-D_fAeT_E.cjs");
 const require_abortable_promise = require("./abortable-promise-DIFaJt0p.cjs");
 const require_plugin_identifier = require("./plugin-identifier-BWXWud-M.cjs");
 
@@ -1758,12 +1758,15 @@ var OverlayFoundationController = class {
 		if (kind.definition.ownerPluginId !== ownerPluginId) throw new require_core.CoreRuntimeError(`[ImageEditor] Overlay kind "${kindId}" belongs to "${kind.definition.ownerPluginId}", not "${ownerPluginId}".`);
 	}
 	emitSelection() {
-		if (this.disposed) return;
+		if (this.disposed || this.host.isDisposed()) return;
 		const selection = this.readSelection();
-		for (const listener of [...this.selectionListeners]) try {
-			listener(selection);
-		} catch (error) {
-			this.host.reportWarning(error, "Overlay selection listener failed.");
+		for (const listener of [...this.selectionListeners]) {
+			if (this.host.isDisposed()) break;
+			try {
+				listener(selection);
+			} catch (error) {
+				this.host.reportWarning(error, "Overlay selection listener failed.");
+			}
 		}
 	}
 	generatePersistentId(kind) {
@@ -1966,6 +1969,10 @@ function overlayFoundationPlugin() {
 					range: "^1.0.0"
 				},
 				{
+					token: require_core_capabilities.CORE_STATUS_CAPABILITY,
+					range: "^1.0.0"
+				},
+				{
 					token: require_core_capabilities.FABRIC_RUNTIME_CAPABILITY,
 					range: "^1.0.0"
 				},
@@ -2022,6 +2029,7 @@ function overlayFoundationPlugin() {
 		setup(context) {
 			const diagnostics = context.capabilities.require(require_core_capabilities.CORE_DIAGNOSTICS_CAPABILITY);
 			const presentation = context.capabilities.require(require_core_capabilities.CORE_PRESENTATION_CAPABILITY);
+			const status = context.capabilities.require(require_core_capabilities.CORE_STATUS_CAPABILITY);
 			const fabricRuntime = context.capabilities.require(require_core_capabilities.FABRIC_RUNTIME_CAPABILITY);
 			const canvas = context.capabilities.require(require_core_capabilities.CANVAS_READ_CAPABILITY);
 			const baseImage = context.capabilities.require(require_core_capabilities.BASE_IMAGE_READ_CAPABILITY);
@@ -2036,6 +2044,7 @@ function overlayFoundationPlugin() {
 			const host = Object.freeze({
 				...diagnostics,
 				...presentation,
+				...status,
 				...fabricRuntime,
 				...canvas,
 				...baseImage,
@@ -2153,4 +2162,4 @@ Object.defineProperty(exports, "restoreOverlayStateBounds", {
     return restoreOverlayStateBounds;
   }
 });
-//# sourceMappingURL=overlay-Chnx_igc.cjs.map
+//# sourceMappingURL=overlay-DFHjBU7Z.cjs.map

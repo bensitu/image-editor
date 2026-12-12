@@ -1861,12 +1861,15 @@ Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
 			if (kind.definition.ownerPluginId !== ownerPluginId) throw new _bensitu_image_editor_core.CoreRuntimeError(`[ImageEditor] Overlay kind "${kindId}" belongs to "${kind.definition.ownerPluginId}", not "${ownerPluginId}".`);
 		}
 		emitSelection() {
-			if (this.disposed) return;
+			if (this.disposed || this.host.isDisposed()) return;
 			const selection = this.readSelection();
-			for (const listener of [...this.selectionListeners]) try {
-				listener(selection);
-			} catch (error) {
-				this.host.reportWarning(error, "Overlay selection listener failed.");
+			for (const listener of [...this.selectionListeners]) {
+				if (this.host.isDisposed()) break;
+				try {
+					listener(selection);
+				} catch (error) {
+					this.host.reportWarning(error, "Overlay selection listener failed.");
+				}
 			}
 		}
 		generatePersistentId(kind) {
@@ -2069,6 +2072,10 @@ Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
 						range: "^1.0.0"
 					},
 					{
+						token: _bensitu_image_editor_sdk.CORE_STATUS_CAPABILITY,
+						range: "^1.0.0"
+					},
+					{
 						token: _bensitu_image_editor_sdk.FABRIC_RUNTIME_CAPABILITY,
 						range: "^1.0.0"
 					},
@@ -2125,6 +2132,7 @@ Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
 			setup(context) {
 				const diagnostics = context.capabilities.require(_bensitu_image_editor_sdk.CORE_DIAGNOSTICS_CAPABILITY);
 				const presentation = context.capabilities.require(_bensitu_image_editor_sdk.CORE_PRESENTATION_CAPABILITY);
+				const status = context.capabilities.require(_bensitu_image_editor_sdk.CORE_STATUS_CAPABILITY);
 				const fabricRuntime = context.capabilities.require(_bensitu_image_editor_sdk.FABRIC_RUNTIME_CAPABILITY);
 				const canvas = context.capabilities.require(_bensitu_image_editor_sdk.CANVAS_READ_CAPABILITY);
 				const baseImage = context.capabilities.require(_bensitu_image_editor_sdk.BASE_IMAGE_READ_CAPABILITY);
@@ -2139,6 +2147,7 @@ Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
 				const host = Object.freeze({
 					...diagnostics,
 					...presentation,
+					...status,
 					...fabricRuntime,
 					...canvas,
 					...baseImage,

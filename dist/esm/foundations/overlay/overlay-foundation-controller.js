@@ -1984,10 +1984,12 @@ export class OverlayFoundationController {
         }
     }
     emitSelection() {
-        if (this.disposed)
+        if (this.disposed || this.host.isDisposed())
             return;
         const selection = this.readSelection();
         for (const listener of [...this.selectionListeners]) {
+            if (this.host.isDisposed())
+                break;
             try {
                 listener(selection);
             }

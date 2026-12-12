@@ -1,7 +1,7 @@
 Object.defineProperties(exports, { __esModule: { value: true }, [Symbol.toStringTag]: { value: 'Module' } });
 const require_core_capabilities = require("../../chunks/core-capabilities-CR9r6Rq6.cjs");
 const require_sdk = require("../../chunks/sdk-D93r6nfd.cjs");
-const require_core = require("../../chunks/core-B8oOhFKj.cjs");
+const require_core = require("../../chunks/core-D_fAeT_E.cjs");
 
 // dist/esm/plugins/canvas-interactions/fabric-pointer-source.js
 function finiteNumber(value) {

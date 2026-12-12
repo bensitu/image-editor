@@ -1,4 +1,4 @@
-import { BASE_IMAGE_READ_CAPABILITY, CANVAS_READ_CAPABILITY, CORE_DIAGNOSTICS_CAPABILITY, CORE_PRESENTATION_CAPABILITY, DOCUMENT_MUTATION_CAPABILITY, EXPORT_CONTRIBUTION_CAPABILITY, FABRIC_RUNTIME_CAPABILITY, GEOMETRY_MUTATION_CAPABILITY, IMAGE_RESOURCE_POLICY_CAPABILITY, MEMENTO_HISTORY_CAPABILITY, RASTER_MUTATION_CAPABILITY, RENDER_REQUEST_CAPABILITY, SNAPSHOT_REGISTRATION_CAPABILITY, createCapabilityToken, definePlugin, definePluginRef, } from '../../sdk/index.js';
+import { BASE_IMAGE_READ_CAPABILITY, CANVAS_READ_CAPABILITY, CORE_DIAGNOSTICS_CAPABILITY, CORE_PRESENTATION_CAPABILITY, CORE_STATUS_CAPABILITY, DOCUMENT_MUTATION_CAPABILITY, EXPORT_CONTRIBUTION_CAPABILITY, FABRIC_RUNTIME_CAPABILITY, GEOMETRY_MUTATION_CAPABILITY, IMAGE_RESOURCE_POLICY_CAPABILITY, MEMENTO_HISTORY_CAPABILITY, RASTER_MUTATION_CAPABILITY, RENDER_REQUEST_CAPABILITY, SNAPSHOT_REGISTRATION_CAPABILITY, createCapabilityToken, definePlugin, definePluginRef, } from '../../sdk/index.js';
 import { DOCUMENT_WIDE_MUTATION_CONFLICT_DOMAINS, PERSISTENT_OVERLAY_MUTATION_CONFLICT_DOMAINS, } from '../../utils/internal-operation-conflict-domains.js';
 import { OverlayFoundationController } from './overlay-foundation-controller.js';
 export const OVERLAY_CAPABILITY = createCapabilityToken('foundation:overlay', '1.0.0');
@@ -56,6 +56,7 @@ export function overlayFoundationPlugin() {
             requires: [
                 { token: CORE_DIAGNOSTICS_CAPABILITY, range: '^1.0.0' },
                 { token: CORE_PRESENTATION_CAPABILITY, range: '^1.0.0' },
+                { token: CORE_STATUS_CAPABILITY, range: '^1.0.0' },
                 { token: FABRIC_RUNTIME_CAPABILITY, range: '^1.0.0' },
                 { token: CANVAS_READ_CAPABILITY, range: '^1.0.0' },
                 { token: BASE_IMAGE_READ_CAPABILITY, range: '^1.0.0' },
@@ -80,6 +81,7 @@ export function overlayFoundationPlugin() {
         setup(context) {
             const diagnostics = context.capabilities.require(CORE_DIAGNOSTICS_CAPABILITY);
             const presentation = context.capabilities.require(CORE_PRESENTATION_CAPABILITY);
+            const status = context.capabilities.require(CORE_STATUS_CAPABILITY);
             const fabricRuntime = context.capabilities.require(FABRIC_RUNTIME_CAPABILITY);
             const canvas = context.capabilities.require(CANVAS_READ_CAPABILITY);
             const baseImage = context.capabilities.require(BASE_IMAGE_READ_CAPABILITY);
@@ -94,6 +96,7 @@ export function overlayFoundationPlugin() {
             const host = Object.freeze({
                 ...diagnostics,
                 ...presentation,
+                ...status,
                 ...fabricRuntime,
                 ...canvas,
                 ...baseImage,

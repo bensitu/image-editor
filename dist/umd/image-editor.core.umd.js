@@ -7123,6 +7123,18 @@ Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
 			fallback("[ImageEditor] Error callback failed.", callbackError);
 		}
 	}
+	function createDisposalCompletion() {
+		let resolve;
+		let reject;
+		return {
+			promise: new Promise((onComplete, onFailure) => {
+				resolve = onComplete;
+				reject = onFailure;
+			}),
+			resolve,
+			reject
+		};
+	}
 	function dataUrlToFile(dataUrl, fileName) {
 		var _a;
 		const commaIndex = dataUrl.indexOf(",");
@@ -7642,7 +7654,7 @@ Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
 				await this.plugins.runOperationForHost(coreOperationIds.loadImage, input, async (request, operationContext) => {
 					const sequence = ++this.loadSequence;
 					this.latestLoadSequence = sequence;
-					const { source: loadSource, mimeType: sourceMimeType, dimensions } = "file" in request ? this.inspectLoadSource(await readImageFile(request.file, operationContext.signal)) : request;
+					const { source: loadSource, mimeType: sourceMimeType, dimensions } = "file" in request ? this.inspectLoadSource(await withCoreTimeout((signal) => readImageFile(request.file, signal), this.options.imageLoadTimeoutMs, "Image file read", operationContext.signal)) : request;
 					const processed = requiresImagePreprocessing(sourceMimeType, dimensions.width, dimensions.height, preprocessing) ? await withCoreTimeout((signal) => {
 						var _a, _b;
 						return preprocessImageDataUrl({
@@ -8015,6 +8027,8 @@ Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
 				return;
 			}
 			if (!this.lifecycle.beginDisposal()) return;
+			const completion = createDisposalCompletion();
+			this.disposePromise = completion.promise;
 			this.emitRuntimeStatus();
 			const errors = [];
 			for (const cleanup of [
@@ -8051,13 +8065,16 @@ Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
 					errors.push(error);
 					this.completeDisposal(errors, "Core disposal");
 				});
-				this.disposePromise = disposal;
-				this.observeDetachedDisposal(disposal);
+				completion.resolve(disposal);
+				this.observeDetachedDisposal(completion.promise);
 				return;
 			}
 			try {
 				this.completeDisposal(errors, "Core disposal");
+				completion.resolve();
 			} catch (error) {
+				completion.reject(error);
+				completion.promise.catch(() => void 0);
 				this.recordDiagnostic(error, "Synchronous Core disposal completed with failures.");
 				this.reportError(error, "Synchronous Core disposal completed with failures.");
 				throw error;
@@ -8076,8 +8093,10 @@ Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
 				return this.disposePromise;
 			}
 			if (!this.lifecycle.beginDisposal()) return (_a = this.disposePromise) !== null && _a !== void 0 ? _a : Promise.resolve();
+			const completion = createDisposalCompletion();
+			this.disposePromise = completion.promise;
 			this.emitRuntimeStatus();
-			this.disposePromise = this.performDisposeAsync();
+			completion.resolve(this.performDisposeAsync());
 			return this.disposePromise;
 		}
 		async performEmergencyReset() {

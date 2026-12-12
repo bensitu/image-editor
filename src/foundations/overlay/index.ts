@@ -10,6 +10,7 @@ import {
     CANVAS_READ_CAPABILITY,
     CORE_DIAGNOSTICS_CAPABILITY,
     CORE_PRESENTATION_CAPABILITY,
+    CORE_STATUS_CAPABILITY,
     DOCUMENT_MUTATION_CAPABILITY,
     EXPORT_CONTRIBUTION_CAPABILITY,
     FABRIC_RUNTIME_CAPABILITY,
@@ -112,6 +113,7 @@ export function overlayFoundationPlugin(): SynchronousEditorPlugin<
             requires: [
                 { token: CORE_DIAGNOSTICS_CAPABILITY, range: '^1.0.0' },
                 { token: CORE_PRESENTATION_CAPABILITY, range: '^1.0.0' },
+                { token: CORE_STATUS_CAPABILITY, range: '^1.0.0' },
                 { token: FABRIC_RUNTIME_CAPABILITY, range: '^1.0.0' },
                 { token: CANVAS_READ_CAPABILITY, range: '^1.0.0' },
                 { token: BASE_IMAGE_READ_CAPABILITY, range: '^1.0.0' },
@@ -136,6 +138,7 @@ export function overlayFoundationPlugin(): SynchronousEditorPlugin<
         setup(context: PluginSetupContext<CoreEventMap>) {
             const diagnostics = context.capabilities.require(CORE_DIAGNOSTICS_CAPABILITY);
             const presentation = context.capabilities.require(CORE_PRESENTATION_CAPABILITY);
+            const status = context.capabilities.require(CORE_STATUS_CAPABILITY);
             const fabricRuntime = context.capabilities.require(FABRIC_RUNTIME_CAPABILITY);
             const canvas = context.capabilities.require(CANVAS_READ_CAPABILITY);
             const baseImage = context.capabilities.require(BASE_IMAGE_READ_CAPABILITY);
@@ -150,6 +153,7 @@ export function overlayFoundationPlugin(): SynchronousEditorPlugin<
             const host = Object.freeze({
                 ...diagnostics,
                 ...presentation,
+                ...status,
                 ...fabricRuntime,
                 ...canvas,
                 ...baseImage,
