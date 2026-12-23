@@ -23,6 +23,9 @@
         "typescript": "^6.0.3"
     },
     "overrides": {
+        "jsdom@26.1.0": {
+            "parse5": "8.1.1"
+        },
         "postcss": "^8.5.10",
         "sharp": "^0.35.5"
     },
