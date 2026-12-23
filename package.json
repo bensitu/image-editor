@@ -378,6 +378,11 @@
         "typescript-eslint": "^8.75.0",
         "vite": "^8.4.2"
     },
+    "overrides": {
+        "jsdom@26.1.0": {
+            "parse5": "8.1.1"
+        }
+    },
     "keywords": [
         "canvas",
         "fabric",
