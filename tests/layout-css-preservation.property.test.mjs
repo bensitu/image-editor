@@ -33,7 +33,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 
 const { applyCanvasDimensions } = await import('../src/image/layout-manager.ts');
 
@@ -127,8 +127,8 @@ const styleArb = fc.record({
 
 // ─── No style mutation on canvas or container ──────────
 
-test('applyCanvasDimensions never mutates canvas.style or container.style', () => {
-    fc.assert(
+test('applyCanvasDimensions never mutates canvas.style or container.style', async () => {
+    await fc.assert(
         fc.property(widthHeightArb, widthHeightArb, styleArb, (width, height, initialStyle) => {
             const canvas = makeCanvasMock();
             const { container } = makeContainerMock(initialStyle);
@@ -169,8 +169,8 @@ test('applyCanvasDimensions never mutates canvas.style or container.style', () =
 
 // ─── setDimensions called with integer pixel dimensions ──────
 
-test('applyCanvasDimensions calls canvas.setDimensions with integer width/height ≥ 1', () => {
-    fc.assert(
+test('applyCanvasDimensions calls canvas.setDimensions with integer width/height ≥ 1', async () => {
+    await fc.assert(
         fc.property(widthHeightArb, widthHeightArb, styleArb, (width, height, initialStyle) => {
             const canvas = makeCanvasMock();
             const { container } = makeContainerMock(initialStyle);
@@ -199,8 +199,8 @@ test('applyCanvasDimensions calls canvas.setDimensions with integer width/height
 
 // ─── forceReflow reads container.offsetWidth ──────
 
-test('applyCanvasDimensions forces a synchronous reflow by reading container.offsetWidth', () => {
-    fc.assert(
+test('applyCanvasDimensions forces a synchronous reflow by reading container.offsetWidth', async () => {
+    await fc.assert(
         fc.property(widthHeightArb, widthHeightArb, styleArb, (width, height, initialStyle) => {
             const canvas = makeCanvasMock();
             const { container, getReads } = makeContainerMock(initialStyle);
@@ -218,8 +218,8 @@ test('applyCanvasDimensions forces a synchronous reflow by reading container.off
 
 // ─── null container is a safe no-op for the reflow path ─────
 
-test('applyCanvasDimensions with a null container still resizes and does not throw', () => {
-    fc.assert(
+test('applyCanvasDimensions with a null container still resizes and does not throw', async () => {
+    await fc.assert(
         fc.property(widthHeightArb, widthHeightArb, (width, height) => {
             const canvas = makeCanvasMock();
             // Should not throw — `forceReflow(null)` is a documented no-op.

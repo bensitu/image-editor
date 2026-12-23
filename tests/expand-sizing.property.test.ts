@@ -32,7 +32,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 
 const { computeExpandLayout } = await import('../src/image/layout-manager.ts');
 
@@ -59,8 +59,8 @@ const inputsArb = fc.record({
 
 // ─── per-axis max(viewport, image) ───────────────────────────
 
-test('canvas dimensions equal max(viewport, floor(image)) per axis', () => {
-    fc.assert(
+test('canvas dimensions equal max(viewport, floor(image)) per axis', async () => {
+    await fc.assert(
         fc.property(inputsArb, (input) => {
             const out = computeExpandLayout(input.imageWidth, input.imageHeight, input.container);
             const expectedW = Math.max(input.container.width, Math.floor(input.imageWidth));
@@ -89,8 +89,8 @@ test('canvas dimensions equal max(viewport, floor(image)) per axis', () => {
 
 // ─── baseImageScale === 1 ────────────────────────────────────
 
-test('expand layout fixes baseImageScale to 1', () => {
-    fc.assert(
+test('expand layout fixes baseImageScale to 1', async () => {
+    await fc.assert(
         fc.property(inputsArb, (input) => {
             const out = computeExpandLayout(input.imageWidth, input.imageHeight, input.container);
             assert.equal(
@@ -107,8 +107,8 @@ test('expand layout fixes baseImageScale to 1', () => {
 
 // ─── image at (0, 0) with scale 1 ────────────────────────────
 
-test('image is placed at (0, 0) with imageScale === 1', () => {
-    fc.assert(
+test('image is placed at (0, 0) with imageScale === 1', async () => {
+    await fc.assert(
         fc.property(inputsArb, (input) => {
             const out = computeExpandLayout(input.imageWidth, input.imageHeight, input.container);
             assert.equal(

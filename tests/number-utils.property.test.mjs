@@ -32,7 +32,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 
 import { resolveNumeric, coercePoint } from '../src/utils/number.ts';
 
@@ -100,8 +100,8 @@ const axisArb = fc.constantFrom('x', 'y');
 
 // ─── Number passthrough ─────────────────────────────────────
 
-test('number passthrough is identity', () => {
-    fc.assert(
+test('number passthrough is identity', async () => {
+    await fc.assert(
         fc.property(
             finiteNumberArb,
             axisArb,
@@ -122,8 +122,8 @@ test('number passthrough is identity', () => {
 
 // ─── Percentage axis-correctness ────────────────────────────
 
-test('x-axis percentage resolves against canvas width', () => {
-    fc.assert(
+test('x-axis percentage resolves against canvas width', async () => {
+    await fc.assert(
         fc.property(
             percentArb,
             canvasDimArb,
@@ -146,8 +146,8 @@ test('x-axis percentage resolves against canvas width', () => {
     );
 });
 
-test('y-axis percentage resolves against canvas height', () => {
-    fc.assert(
+test('y-axis percentage resolves against canvas height', async () => {
+    await fc.assert(
         fc.property(
             percentArb,
             canvasDimArb,
@@ -172,8 +172,8 @@ test('y-axis percentage resolves against canvas height', () => {
 
 // ─── Function values forwarded with (canvas, options) ──────
 
-test('function values invoked with (canvas, options)', () => {
-    fc.assert(
+test('function values invoked with (canvas, options)', async () => {
+    await fc.assert(
         fc.property(
             finiteNumberArb,
             axisArb,
@@ -208,8 +208,8 @@ test('function values invoked with (canvas, options)', () => {
 
 // ─── Fallback for unknown values ───────────────────────────
 
-test('unknown value forms return fallback', () => {
-    fc.assert(
+test('unknown value forms return fallback', async () => {
+    await fc.assert(
         fc.property(
             fallbackInputArb,
             axisArb,
@@ -253,8 +253,8 @@ test('boundary: NaN and malformed percent strings fall back', () => {
 
 // ─── (companion): coercePoint round-trip ────────────
 
-test('coercePoint accepts {x,y} and [x,y] uniformly', () => {
-    fc.assert(
+test('coercePoint accepts {x,y} and [x,y] uniformly', async () => {
+    await fc.assert(
         fc.property(finiteNumberArb, finiteNumberArb, (x, y) => {
             const fromObject = coercePoint({ x, y });
             const fromTuple = coercePoint([x, y]);
@@ -271,8 +271,8 @@ test('coercePoint accepts {x,y} and [x,y] uniformly', () => {
     );
 });
 
-test('boundary: coercePoint coerces string-encoded numerics', () => {
-    fc.assert(
+test('boundary: coercePoint coerces string-encoded numerics', async () => {
+    await fc.assert(
         fc.property(
             fc.integer({ min: -1000, max: 1000 }),
             fc.integer({ min: -1000, max: 1000 }),

@@ -28,7 +28,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 
 const { computeFitLayout } = await import('../src/image/layout-manager.ts');
 
@@ -91,8 +91,8 @@ function expectedFit(input: FitInput): ExpectedFit {
     return { canvasWidth, canvasHeight, imageScale };
 }
 
-test('fit canvas uses visible viewport axes instead of clamping to configured defaults', () => {
-    fc.assert(
+test('fit canvas uses visible viewport axes instead of clamping to configured defaults', async () => {
+    await fc.assert(
         fc.property(inputsArb, (input) => {
             const out = computeFitLayout(
                 input.imageWidth,
@@ -113,8 +113,8 @@ test('fit canvas uses visible viewport axes instead of clamping to configured de
     );
 });
 
-test('fit displayed image dimensions stay inside the computed canvas', () => {
-    fc.assert(
+test('fit displayed image dimensions stay inside the computed canvas', async () => {
+    await fc.assert(
         fc.property(inputsArb, (input) => {
             const out = computeFitLayout(
                 input.imageWidth,
@@ -132,8 +132,8 @@ test('fit displayed image dimensions stay inside the computed canvas', () => {
     );
 });
 
-test('fit scale remains 1 when the image is already smaller than the visible canvas', () => {
-    fc.assert(
+test('fit scale remains 1 when the image is already smaller than the visible canvas', async () => {
+    await fc.assert(
         fc.property(smallImageArb, (input) => {
             const out = computeFitLayout(
                 input.imageWidth,
