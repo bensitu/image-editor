@@ -33,7 +33,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 
 const { ViewportCache, measureContainerViewport } = await import('../src/image/layout-manager.ts');
 
@@ -113,8 +113,8 @@ const hiddenContainerArb = fc.oneof(
 
 // ─── visible measure caches ──────────────────────────────────
 
-test('visible measure returns floor(clientW/H) and updates the cache', () => {
-    fc.assert(
+test('visible measure returns floor(clientW/H) and updates the cache', async () => {
+    await fc.assert(
         fc.property(visibleContainerArb, fallbackArb, (container, fallback) => {
             const cache = new ViewportCache();
             const out = cache.measure(container, fallback);
@@ -182,8 +182,8 @@ test('fixed scrollbars use the measured client viewport without auto compensatio
 
 // ─── hidden returns cached value when one exists ─────────────
 
-test('hidden measure returns the cached lastVisible size, not the fallback', () => {
-    fc.assert(
+test('hidden measure returns the cached lastVisible size, not the fallback', async () => {
+    await fc.assert(
         fc.property(
             visibleContainerArb,
             hiddenContainerArb,
@@ -218,8 +218,8 @@ test('hidden measure returns the cached lastVisible size, not the fallback', () 
 
 // ─── fallback when no cache yet ──────────────────────────────
 
-test('hidden measure with empty cache returns the fallback', () => {
-    fc.assert(
+test('hidden measure with empty cache returns the fallback', async () => {
+    await fc.assert(
         fc.property(hiddenContainerArb, fallbackArb, (container, fallback) => {
             const cache = new ViewportCache();
             assert.equal(cache.peek(), null, 'cache starts empty');
@@ -244,8 +244,8 @@ test('hidden measure with empty cache returns the fallback', () => {
 
 // ─── null container returns fallback unchanged ───────────────
 
-test('null container yields the fallback verbatim and never mutates the cache', () => {
-    fc.assert(
+test('null container yields the fallback verbatim and never mutates the cache', async () => {
+    await fc.assert(
         fc.property(
             visibleContainerArb,
             fallbackArb,
@@ -279,8 +279,8 @@ test('null container yields the fallback verbatim and never mutates the cache', 
 
 // ─── clear() resets the cache ────────────────────────────────
 
-test('clear() resets the cache; next hidden measure returns fallback', () => {
-    fc.assert(
+test('clear() resets the cache; next hidden measure returns fallback', async () => {
+    await fc.assert(
         fc.property(
             visibleContainerArb,
             hiddenContainerArb,

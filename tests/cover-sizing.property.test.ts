@@ -28,7 +28,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 
 const { computeCoverLayout, computeScrollableCanvasSize } =
     await import('../src/image/layout-manager.ts');
@@ -227,8 +227,8 @@ function fillsSettledViewportAxis(contentSize: number, effectiveViewportSize: nu
     );
 }
 
-test('cover layout matches the scrollbar-aware scroll-safe reference formula', () => {
-    fc.assert(
+test('cover layout matches the scrollbar-aware scroll-safe reference formula', async () => {
+    await fc.assert(
         fc.property(inputsArb, (input) => {
             const out = computeCoverLayout(
                 input.imageWidth,
@@ -252,8 +252,8 @@ test('cover layout matches the scrollbar-aware scroll-safe reference formula', (
     );
 });
 
-test('cover scale is capped at 1 so small images are not upscaled', () => {
-    fc.assert(
+test('cover scale is capped at 1 so small images are not upscaled', async () => {
+    await fc.assert(
         fc.property(smallImageArb, (input) => {
             const out = computeCoverLayout(
                 input.imageWidth,
@@ -274,8 +274,8 @@ test('cover scale is capped at 1 so small images are not upscaled', () => {
     );
 });
 
-test('large cover images fill at least one safe viewport axis', () => {
-    fc.assert(
+test('large cover images fill at least one safe viewport axis', async () => {
+    await fc.assert(
         fc.property(inputsArb, (input) => {
             const out = computeCoverLayout(
                 input.imageWidth,
@@ -316,8 +316,8 @@ test('large cover images fill at least one safe viewport axis', () => {
     );
 });
 
-test('cover layout does not require scrollbars on both axes after scrollbar gutters settle', () => {
-    fc.assert(
+test('cover layout does not require scrollbars on both axes after scrollbar gutters settle', async () => {
+    await fc.assert(
         fc.property(inputsArb, (input) => {
             const out = computeCoverLayout(
                 input.imageWidth,
@@ -365,8 +365,8 @@ test('cover layout suppresses the short-axis near-scrollbar when scrollbar gutte
     );
 });
 
-test('scrollable canvas sizing expands only axes with overflowing content', () => {
-    fc.assert(
+test('scrollable canvas sizing expands only axes with overflowing content', async () => {
+    await fc.assert(
         fc.property(inputsArb, (input) => {
             const expected = referenceCover(input);
             const out = computeScrollableCanvasSize(

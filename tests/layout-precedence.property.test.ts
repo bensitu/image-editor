@@ -27,14 +27,14 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 
 const { selectLayoutStrategy } = await import('../src/image/layout-manager.ts');
 
 const layoutModeArb = fc.constantFrom('fit', 'cover', 'expand');
 
-test('layout mode maps directly to the selected strategy', () => {
-    fc.assert(
+test('layout mode maps directly to the selected strategy', async () => {
+    await fc.assert(
         fc.property(layoutModeArb, (mode) => {
             assert.equal(selectLayoutStrategy(mode), mode);
         }),
@@ -42,8 +42,8 @@ test('layout mode maps directly to the selected strategy', () => {
     );
 });
 
-test('selection is deterministic across repeat calls', () => {
-    fc.assert(
+test('selection is deterministic across repeat calls', async () => {
+    await fc.assert(
         fc.property(layoutModeArb, (mode) => {
             const first = selectLayoutStrategy(mode);
             const second = selectLayoutStrategy(mode);
